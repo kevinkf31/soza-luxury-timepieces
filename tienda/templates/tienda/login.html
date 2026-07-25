@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>SOZA | Acceso Privado</title>
+</head>
+<body class="bg-[#121416] flex items-center justify-center min-h-screen">
+
+    <div class="w-full max-w-sm p-8 bg-[#070809] border border-white/10 shadow-2xl">
+        <div class="text-center mb-8">
+            <h1 class="text-white text-2xl tracking-[0.3em] font-light">SOZA</h1>
+            <p class="text-[9px] text-gray-500 tracking-[0.4em] uppercase mt-2">Bóveda de Alta Relojería</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="mb-6">
+                    {{ field }}
+                </div>
+            {% endfor %}
+            
+            <button type="submit" class="w-full border border-[#d4af37] text-[#d4af37] py-3 text-[10px] tracking-[0.2em] uppercase hover:bg-[#d4af37] hover:text-black transition-all">
+                Ingresar a la Colección
+            </button>
+        </form>
+
+        <p class="text-gray-500 text-[10px] mt-6 text-center uppercase tracking-widest">
+            ¿No tienes cuenta? <a href="{% url 'registro' %}" class="text-[#d4af37] hover:underline">Regístrate aquí</a>
+        </p>
+    </div>
+
+</body>
+</html>

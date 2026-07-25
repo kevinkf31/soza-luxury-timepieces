@@ -1,0 +1,96 @@
+{% load static humanize %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOZA — Transacción Autorizada</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --oro: #d4af37;
+            --sozaDark: #121416;
+            --sozaCard: #070809;
+        }
+        body {
+            background-color: var(--sozaDark) !important;
+            background-image: url("https://www.transparenttextures.com/patterns/dark-leather.png") !important;
+            background-repeat: repeat !important;
+            background-attachment: fixed !important;
+        }
+        .text-oro { color: var(--oro); }
+        .border-oro { border-color: var(--oro); }
+        .bg-sozaCard { background-color: var(--sozaCard) !important; }
+        .no-round { border-radius: 0px !important; }
+        .bg-oro { background-color: var(--oro) !important; }
+    </style>
+</head>
+<body class="text-white font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <main class="max-w-xl mx-auto px-4 py-16 flex-1 flex flex-col justify-center items-center w-full">
+        
+        <div class="mb-6 flex justify-center items-center">
+            <div class="border border-oro p-4 rounded-full bg-black/40 animate-pulse">
+                <svg class="w-12 h-12 text-oro" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+        </div>
+
+        <div class="text-center mb-10">
+            <span class="text-[10px] tracking-[0.4em] text-oro font-bold uppercase block mb-2">Boutique Segura — Sistema Cifrado</span>
+            <h1 class="text-2xl font-light tracking-widest uppercase">TRANSACCIÓN AUTORIZADA</h1>
+            <p class="text-xs text-gray-400 mt-2 tracking-wide font-light">Su solicitud ha sido procesada con éxito por los sistemas de resguardo.</p>
+        </div>
+
+        <div class="w-full bg-sozaCard border border-white/10 p-8 no-round shadow-2xl relative overflow-hidden mb-8">
+            <div class="absolute top-0 left-0 w-full h-[2px] bg-oro"></div>
+            
+            <h2 class="text-xs tracking-[0.2em] text-oro uppercase font-semibold border-b border-white/5 pb-3 mb-6 flex justify-between">
+                <span>Comprobante de Bóveda</span>
+                <span class="font-mono text-gray-500 font-normal">ORIGINAL</span>
+            </h2>
+
+            <div class="space-y-4 text-sm">
+                <div class="flex justify-between items-baseline border-b border-white/5 pb-2">
+                    <span class="text-[10px] tracking-widest text-gray-400 uppercase">ID de Transacción</span>
+                    <span class="font-mono text-xs tracking-wider text-white font-bold">{{ nro_transaccion }}</span>
+                </div>
+
+                <div class="flex justify-between items-baseline border-b border-white/5 pb-2">
+                    <span class="text-[10px] tracking-widest text-gray-400 uppercase">Estado de Asignación</span>
+                    <span class="text-[10px] bg-oro/10 border border-oro/30 text-oro px-2 py-0.5 tracking-widest uppercase font-medium">Custodia Blindada</span>
+                </div>
+
+                <div class="flex justify-between items-baseline border-b border-white/5 pb-2">
+                    <span class="text-[10px] tracking-widest text-gray-400 uppercase">Logística de Envío</span>
+                    <span class="text-gray-200 text-xs font-light tracking-wide">Tránsito VIP Asegurado (Gratuito)</span>
+                </div>
+
+                <div class="flex justify-between items-baseline pt-2">
+                    <span class="text-[10px] tracking-widest text-gray-400 uppercase">Garantía Digital</span>
+                    <span class="text-xs text-gray-400 font-light">Cifrado SSL Activo 256-bit</span>
+                </div>
+            </div>
+
+            <div class="my-6 border-t-2 border-dashed border-white/10"></div>
+
+            <div class="text-center">
+                <p class="text-[10px] text-gray-500 tracking-wider uppercase mb-1">Un asesor concierge se comunicará a la brevedad para coordinar los protocolos de entrega segura en su residencia.</p>
+            </div>
+        </div>
+
+        <div class="w-full text-center">
+            <a href="{% url 'lista_relojes' %}" class="inline-block w-full bg-transparent hover:bg-white border border-white/20 hover:text-black text-oro font-medium tracking-[0.2em] py-4 px-10 no-round transition-all duration-300 text-xs uppercase shadow-lg">
+                ↩ Regresar a la Alta Relojería
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="w-full py-8 text-center text-[9px] tracking-[0.3em] text-gray-500 uppercase">
+        SISTEMA DE PAGO CIFRADO SSL SIMULADO — PROYECTO ACADÉMICO SOZA
+    </footer>
+
+</body>
+</html>

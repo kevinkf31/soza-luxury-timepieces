@@ -1,0 +1,187 @@
+{% load static humanize %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOZA — Consolidación de Pedido</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --oro: #d4af37;
+            --sozaDark: #121416;
+            --sozaCard: #070809;
+        }
+        body {
+            background-color: var(--sozaDark) !important;
+            background-image: url("https://www.transparenttextures.com/patterns/dark-leather.png") !important;
+            background-repeat: repeat !important;
+            background-attachment: fixed !important;
+        }
+        .text-oro { color: var(--oro); }
+        .border-oro { border-color: var(--oro); }
+        .bg-sozaCard { background-color: var(--sozaCard) !important; }
+        .no-round { border-radius: 0px !important; }
+        
+        .soza-input {
+            background-color: transparent !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            color: white !important;
+            border-radius: 0px !important;
+            transition: all 0.3s ease;
+        }
+        .soza-input:focus {
+            outline: none !important;
+            border-color: var(--oro) !important;
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.2);
+        }
+
+        /* 🌟 PARCHE DE DISEÑO INMUNE AL COLAPSO */
+        .soza-table-row {
+            display: table !important;
+            width: 100% !important;
+            padding: 12px 0 !important;
+        }
+        .soza-table-cell-img {
+            display: table-cell !important;
+            width: 65px !important;
+            min-width: 65px !important;
+            max-width: 65px !important;
+            vertical-align: middle !important;
+        }
+        .soza-table-cell-text {
+            display: table-cell !important;
+            vertical-align: middle !important;
+            padding-left: 16px !important;
+        }
+        /* Respaldo elegante si la imagen da error 404 */
+        .reloj-fallback {
+            background-image: url('https://images.unsplash.com/photo-1547996160-81dfa63595aa?q=80&w=150');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="text-white font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <header class="text-center pt-12 pb-6">
+        <span class="text-[11px] tracking-[0.4em] text-oro font-bold uppercase block mb-1">Boutique Segura</span>
+        <h1 class="text-3xl font-light tracking-[0.2em] uppercase text-white">CONSOLIDACIÓN DE PEDIDO</h1>
+    </header>
+
+    <main class="max-w-6xl w-full mx-auto px-4 md:px-8 mb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <form action="{% url 'procesar_pago_falso' %}" method="POST" class="lg:col-span-7 space-y-8">
+            {% csrf_token %}
+            
+            <div class="border-t border-white/10 pt-6">
+                <span class="text-[10px] tracking-widest text-oro font-bold uppercase block mb-6">1. Información de Entrega VIP</span>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-[10px] tracking-widest text-gray-400 uppercase mb-2">Nombre Completo</label>
+                        <input type="text" name="nombre" class="w-full p-3 text-sm soza-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] tracking-widest text-gray-400 uppercase mb-2">Correo Electrónico</label>
+                        <input type="email" name="email" class="w-full p-3 text-sm soza-input" required>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-[10px] tracking-widest text-gray-400 uppercase mb-2">Dirección de Residencia / Resguardo</label>
+                    <input type="text" name="direccion" placeholder="Calle, Avenida, Conjunto, Apt/Casa" class="w-full p-3 text-sm soza-input" required>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-[10px] tracking-widest text-gray-400 uppercase mb-2">Ciudad</label>
+                        <input type="text" name="ciudad" class="w-full p-3 text-sm soza-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] tracking-widest text-gray-400 uppercase mb-2">País</label>
+                        <input type="text" name="pais" class="w-full p-3 text-sm soza-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] tracking-widest text-gray-400 uppercase mb-2">Teléfono de Contacto</label>
+                        <input type="tel" name="telefono" class="w-full p-3 text-sm soza-input" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-6">
+                <span class="text-[10px] tracking-widest text-oro font-bold uppercase block mb-6">2. Credenciales Financieras Encriptadas</span>
+                
+                <div class="mb-6">
+                    <label class="block text-[10px] tracking-widest text-gray-400 uppercase mb-2">Nombre del Tarjetahabiente</label>
+                    <input type="text" name="nombre_tarjeta" class="w-full p-3 text-sm soza-input" placeholder="COMO APARECE EN LA TARJETA" required>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-[10px] tracking-widest text-gray-400 uppercase mb-2">Número de Tarjeta</label>
+                    <input type="text" name="nro_tarjeta" class="w-full p-3 text-sm soza-input" placeholder="xxxx xxxx xxxx xxxx" required>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[10px] tracking-widest text-gray-400 uppercase mb-2">Fecha de Vencimiento</label>
+                        <input type="text" name="vencimiento" class="w-full p-3 text-sm soza-input" placeholder="MM/AA" required>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] tracking-widest text-gray-400 uppercase mb-2">Código de Seguridad (CVV)</label>
+                        <input type="password" name="cvv" class="w-full p-3 text-sm soza-input" placeholder="***" max-length="4" required>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-oro text-black font-bold tracking-[0.2em] py-4 px-8 no-round hover:bg-white hover:text-black transition-all duration-300 uppercase text-xs shadow-lg mt-4">
+                Autorizar Transacción y Custodia
+            </button>
+        </form>
+
+        <aside class="lg:col-span-5 bg-sozaCard/60 border border-white/10 p-6 no-round space-y-6">
+            <span class="text-[10px] tracking-widest text-oro font-bold uppercase block border-b border-white/10 pb-3">Resumen de Custodia</span>
+            
+            <div class="space-y-4">
+                {% for item in carrito %}
+                <div class="soza-table-row border-b border-white/5 last:border-0">
+                    
+                    <div class="soza-table-cell-img">
+                        <div class="reloj-fallback" style="width: 65px !important; height: 65px !important; min-width: 65px !important; min-height: 65px !important; background-color: #0c0d0e; border: 1px solid rgba(255,255,255,0.15); overflow: hidden; display: block !important;">
+                            {% if item.reloj.imagen %}
+                                <img src="{{ item.reloj.imagen.url }}" alt="Pieza" onerror="this.style.display='none'" style="width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important;">
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="soza-table-cell-text">
+                        <p class="text-xs tracking-wide text-white font-light uppercase">
+                            {% if item.reloj.marca %}{{ item.reloj.marca.nombre }} {% endif %}{{ item.reloj.modelo }}
+                        </p>
+                        <p class="text-xs text-gray-400 mt-1 font-mono">
+                            <span class="text-oro">${{ item.reloj.precio|intcomma }}</span> 
+                            <span class="text-gray-500 text-[10px] ml-1">x{{ item.cantidad }}</span>
+                        </p>
+                    </div>
+                    
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="border-t border-white/10 pt-4 space-y-3">
+                <div class="flex justify-between text-xs font-light">
+                    <span class="text-gray-400">Costos de Envío Asegurado:</span>
+                    <span class="text-oro uppercase tracking-wider font-medium text-[11px]">Gratuito</span>
+                </div>
+                
+                <div class="flex justify-between items-baseline pt-2 border-t border-white/5">
+                    <span class="text-[10px] tracking-widest text-gray-400 uppercase font-light">Total Estimado:</span>
+                    <span class="text-lg font-bold text-oro font-mono">${{ total|intcomma }}</span>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+</body>
+</html>

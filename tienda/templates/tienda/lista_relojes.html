@@ -1,0 +1,251 @@
+{% load static humanize %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOZA — Alta Relojería</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --oro: #d4af37;
+            --sozaDark: #121416;
+            --sozaCard: #070809;
+        }
+        body {
+            background-color: var(--sozaDark) !important;
+            background-image: url("https://www.transparenttextures.com/patterns/dark-leather.png") !important;
+            background-repeat: repeat !important;
+            background-attachment: fixed !important;
+        }
+        .text-oro { color: var(--oro); }
+        .border-oro-20 { border-color: rgba(212, 175, 55, 0.2); }
+        .bg-sozaCard { background-color: var(--sozaCard) !important; }
+        .bg-oro { background-color: var(--oro); }
+        .no-round { border-radius: 0px !important; }
+        
+        .menu-activo {
+            opacity: 1 !important;
+            visibility: visible !important;
+            z-index: 999 !important;
+        }
+    </style>
+</head>
+<body class="text-white font-sans antialiased min-h-screen">
+
+    <header class="w-full pt-8 px-8 flex flex-col items-center max-w-7xl mx-auto border-b border-white/10 gap-6">
+        <div class="w-full flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="hidden md:block w-64"></div> 
+            
+            <div class="flex flex-col items-center flex-1">
+                <a href="{% url 'lista_relojes' %}" class="transition-opacity hover:opacity-80 block" title="Volver al menú principal">
+                    <img src="{% static 'tienda/images/logo_soza.png' %}" alt="SOZA Logo" class="h-28 md:h-36 w-auto object-contain mix-blend-screen contrast-125 brightness-110">
+                </a>
+            </div>
+            
+            <div class="relative w-full md:w-64">
+                <form method="GET" action="">
+                    <input type="text" name="q" placeholder="BUSCAR" value="{{ request.GET.q|default:'' }}" class="w-full bg-black/60 border border-white/20 no-round py-2 px-4 text-xs tracking-widest text-oro placeholder-white/30 focus:outline-none focus:border-oro transition-colors uppercase">
+                </form>
+            </div>
+        </div>
+        
+        <nav class="flex flex-wrap justify-center gap-8 pb-5 text-sm md:text-base tracking-[0.12em] text-gray-400 uppercase font-light items-center">
+            <div class="relative group inline-block py-2 menu-contenedor">
+                <button type="button" class="btn-desplegable hover:text-oro transition-colors uppercase tracking-[0.12em] flex items-center gap-1 select-none focus:outline-none">
+                    Colecciones <span class="text-[9px] text-gray-600">▼</span>
+                </button>
+                <div class="caja-desplegable absolute left-0 mt-2 min-w-[240px] bg-black border border-white border-opacity-10 opacity-0 invisible transition-all duration-200 text-left shadow-2xl backdrop-blur-md px-1 py-1">
+                    <a href="{% url 'lista_relojes' %}" class="block px-4 py-3 text-xs tracking-widest text-oro hover:bg-white hover:bg-opacity-5 transition-colors uppercase border-b border-white border-opacity-5 font-medium">
+                        Ver Todo el Catálogo ↩
+                    </a>
+                    {% for col in colecciones %}
+                        <a href="{% url 'lista_relojes' %}?coleccion={{ col.id }}" class="block px-4 py-3 text-xs tracking-widest text-gray-400 hover:text-oro hover:bg-white hover:bg-opacity-5 transition-colors uppercase">
+                            {{ col.nombre }}
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="relative group inline-block py-2 menu-contenedor">
+                <button type="button" class="btn-desplegable hover:text-oro transition-colors uppercase tracking-[0.12em] flex items-center gap-1 select-none focus:outline-none">
+                    Marcas <span class="text-[9px] text-gray-600">▼</span>
+                </button>
+                <div class="caja-desplegable absolute left-0 mt-2 min-w-[240px] bg-black border border-white border-opacity-10 opacity-0 invisible transition-all duration-200 text-left shadow-2xl backdrop-blur-md px-1 py-1">
+                    <a href="{% url 'lista_relojes' %}" class="block px-4 py-3 text-xs tracking-widest text-oro hover:bg-white hover:bg-opacity-5 transition-colors uppercase border-b border-white border-opacity-5 font-medium">
+                        Todas las Casas ↩
+                    </a>
+                    {% for m in marcas %}
+                        <a href="{% url 'lista_relojes' %}?marca={{ m.id }}" class="block px-4 py-3 text-xs tracking-widest text-gray-400 hover:text-oro hover:bg-white hover:bg-opacity-5 transition-colors uppercase">
+                            {{ m.nombre }}
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <a href="{% url 'ver_carrito' %}" class="hover:text-oro transition-colors flex items-center gap-1 py-2">Boutique / Carrito 🛒</a>
+            
+            <a href="https://wa.me/573006260978?text=Hola,%20solicito%20asesor%C3%ADa%20personalizada%20con%20un%20experto%20sobre%20las%20piezas%20de%20alta%20relojer%C3%ADa." 
+               target="_blank" 
+               class="hover:text-oro transition-colors py-2 flex items-center gap-1 text-oro font-medium">
+               Concierge VIP 💬
+            </a>
+            
+            <span class="text-white text-opacity-20 hidden md:inline">|</span>
+
+            {% if user.is_authenticated %}
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="text-gray-400 hover:text-[#d4af37] uppercase tracking-widest text-[10px] transition-all">Cerrar Sesión</button>
+                </form>
+            {% endif %}
+
+            {% if user.is_authenticated and user.is_staff %}
+                <a href="{% url 'admin:index' %}" class="text-oro hover:text-white transition-colors font-medium tracking-[0.15em] py-2 flex items-center gap-1" target="_blank">
+                    PANEL ADMIN ⚙️
+                </a>
+            {% else %}
+                <a href="{% url 'admin:login' %}" class="text-oro hover:text-white transition-colors font-medium tracking-[0.15em] py-2 flex items-center gap-1" target="_blank">
+                    PANEL ADMIN ⚙️
+                </a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 md:px-8 py-10">
+        <div class="w-full border-b border-white/10 pb-10 mb-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6">
+                <div>
+                    <span class="text-[10px] tracking-[0.3em] text-oro font-bold uppercase block mb-1">Catálogo Exclusivo</span>
+                    <h1 class="text-2xl font-light tracking-widest uppercase">{{ titulo_seccion }}</h1>
+                </div>
+                <p class="text-gray-500 text-[10px] tracking-widest mt-2 md:mt-0 uppercase font-light">{{ subtitulo_seccion }}</p>
+            </div>
+            
+            {% if relojes_exclusivos %}
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {% for reloj in relojes_exclusivos %}
+                        <div class="bg-sozaCard border-2 border-oro no-round p-8 flex flex-col justify-between relative group shadow-[0_0_15px_rgba(214,175,55,0.1)]">
+                            <div class="flex justify-center items-center h-64 bg-black/50 no-round mb-5 relative overflow-hidden border border-white/5">
+                                <div class="absolute top-3 left-3 z-10">
+                                    <span class="bg-oro text-black text-[9px] tracking-widest font-bold px-2 py-0.5 uppercase">Pieza Exclusiva</span>
+                                </div>
+                                {% if reloj.imagen %}
+                                    <img src="{{ reloj.imagen.url }}" alt="{{ reloj.modelo }}" class="max-h-full z-0 relative transition-transform duration-500 filter drop-shadow-lg scale-110 group-hover:scale-120 object-contain">
+                                {% else %}
+                                    <span class="text-gray-700 text-[9px] tracking-widest uppercase">Sin Registro Visual</span>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="space-y-2">
+                                <span class="text-sm tracking-widest text-oro uppercase font-semibold block">{{ reloj.marca.nombre }}</span>
+                                <h3 class="text-base md:text-lg font-light tracking-wide text-white group-hover:text-oro transition-colors">{{ reloj.modelo }}</h3>
+                                <div class="flex justify-between items-center mt-2 border-b border-white/5 pb-2 text-xs text-gray-500 tracking-wide">
+                                    <span>Mecánica:</span>
+                                    <span class="text-gray-300 font-light uppercase">{{ reloj.movimiento }}</span>
+                                </div>
+                                <p class="text-oro font-serif text-lg md:text-xl pt-1">${{ reloj.precio|intcomma }}</p>
+                            </div>
+                            
+                            <div class="mt-6">
+                                <a href="{% url 'agregar_al_carrito' reloj.id %}" class="w-full block text-center bg-oro hover:bg-white text-black text-xs font-bold tracking-[0.15em] py-3.5 no-round transition-all duration-300 uppercase">
+                                    AÑADIR A LA BÓVEDA
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="w-full text-center py-6 border border-dashed border-white/10 bg-black/20 text-gray-500 text-[10px] tracking-widest uppercase no-round">
+                    No hay piezas marcadas como exclusivas en este momento.
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+            <div class="lg:col-span-1 flex flex-col gap-6 w-full">
+                {% for reloj in relojes_exhibicion %}
+                    <div class="flex flex-col justify-between p-6 bg-sozaCard border border-oro/40 no-round shadow-2xl relative group transition-all duration-300 hover:border-oro">
+                        <div>
+                            <span class="text-[9px] tracking-[0.3em] text-oro font-bold uppercase block mb-2">Pieza de Exhibición</span>
+                            <h2 class="text-2xl font-light tracking-wide uppercase">{{ reloj.marca.nombre }}</h2>
+                            <h3 class="text-lg font-light text-gray-400 tracking-wide mt-1">{{ reloj.modelo }}</h3>
+                            <p class="text-oro font-serif text-xl mt-2">${{ reloj.precio|intcomma }}</p>
+                            <p class="text-gray-300 text-xs mt-3 leading-relaxed font-light border-t border-white/5 pt-3">
+                                {{ reloj.descripcion_larga|default:reloj.descripcion }}
+                            </p>
+                        </div>
+                        <div class="my-4 flex justify-center items-center h-56"> 
+                            {% if reloj.imagen %}
+                                <img src="{{ reloj.imagen.url }}" alt="{{ reloj.modelo }}" class="max-h-full object-contain scale-105 filter drop-shadow-[0_10px_10px_rgba(0,0,0,0.8)] transition-transform duration-500 group-hover:scale-110">
+                            {% endif %}
+                        </div>
+                        <div>
+                            <div class="text-center text-[9px] text-gray-500 tracking-[0.15em] mb-3 uppercase">Movimiento: {{ reloj.movimiento }}</div>
+                            <a href="https://wa.me/573006260978?text=Hola,%20solicito%20asesor%C3%ADa%20VIP%20sobre%20la%20pieza%20de%20exhibici%C3%B3n:%20{{ reloj.marca.nombre }}%20{{ reloj.modelo }}." 
+                               target="_blank" 
+                               class="w-full block text-center bg-transparent border border-oro/40 hover:bg-oro text-oro hover:text-black text-[10px] font-bold tracking-[0.2em] py-3 no-round transition-colors duration-300 uppercase">
+                                CONSULTAR ASESOR
+                            </a>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="w-full text-center py-10 border border-dashed border-white/10 text-gray-500 text-[9px] tracking-widest uppercase">
+                        Ninguna pieza en exhibición.
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+                {% for reloj in relojes_catalogo %}
+                    {% if not reloj.es_exhibicion %}
+                        <div class="bg-sozaCard border border-white/10 no-round p-8 flex flex-col justify-between hover:border-oro-20 transition-all duration-300 group">
+                            <div class="flex justify-center items-center h-64 bg-black/50 no-round mb-5 relative overflow-hidden border border-white/5">
+                                {% if reloj.imagen %}
+                                    <img src="{{ reloj.imagen.url }}" alt="{{ reloj.modelo }}" class="max-h-full z-0 relative transition-transform duration-500 scale-110 group-hover:scale-125 object-contain">
+                                {% endif %}
+                            </div>
+                            <div class="space-y-2">
+                                <span class="text-sm tracking-widest text-oro uppercase font-semibold block">{{ reloj.marca.nombre }}</span>
+                                <h3 class="text-base md:text-lg font-light tracking-wide text-white group-hover:text-oro transition-colors">{{ reloj.modelo }}</h3>
+                                <p class="text-white font-serif text-lg md:text-xl pt-1">${{ reloj.precio|intcomma }}</p>
+                            </div>
+                            <div class="mt-6">
+                                <a href="{% url 'agregar_al_carrito' reloj.id %}" class="w-full block text-center bg-transparent hover:bg-white text-white hover:text-black border border-white/20 text-xs font-bold tracking-[0.15em] py-3.5 no-round transition-all duration-300 uppercase">AÑADIR A LA BÓVEDA</a>
+                            </div>
+                        </div>
+                    {% endif %}
+                {% empty %}
+                    <div class="col-span-1 md:col-span-2 flex flex-col justify-center items-center text-center py-40 border border-white/10 bg-black/90 no-round">
+                        <p class="text-oro text-xs tracking-[0.25em] uppercase mb-2 font-medium">LA BÓVEDA ESTÁ VACÍA</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+
+    <footer class="w-full py-8 text-center text-[9px] tracking-[0.3em] text-gray-500 uppercase max-w-7xl mx-auto border-t border-white/10 mt-12 flex flex-col md:flex-row justify-between px-8 gap-2">
+        <div>SOBRE NOSOTROS &nbsp;&nbsp; PREGUNTAS FRECUENTES &nbsp;&nbsp; LEGAL &nbsp;&nbsp; CONTACTO</div>
+        <div>© 2026 SOZA Alta Relojería </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const botones = document.querySelectorAll('.btn-desplegable');
+            botones.forEach(boton => {
+                boton.addEventListener('click', function(e) {
+                    e.stopPropagation(); 
+                    const cajaActual = this.nextElementSibling;
+                    document.querySelectorAll('.caja-desplegable').forEach(caja => caja.classList.remove('menu-activo'));
+                    cajaActual.classList.toggle('menu-activo');
+                });
+            });
+            document.addEventListener('click', function() {
+                document.querySelectorAll('.caja-desplegable').forEach(caja => caja.classList.remove('menu-activo'));
+            });
+        });
+    </script>
+</body>
+</html>

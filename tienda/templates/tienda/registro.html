@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>SOZA | Registro</title>
+</head>
+<body class="bg-[#121416] flex items-center justify-center min-h-screen">
+    <div class="w-full max-w-sm p-8 bg-[#070809] border border-white/10 shadow-2xl">
+        <h1 class="text-white text-center text-xl tracking-[0.3em] font-light mb-8">CREAR CUENTA</h1>
+        <form method="POST">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="mb-6">{{ field }}</div>
+            {% endfor %}
+            <button type="submit" class="w-full border border-[#d4af37] text-[#d4af37] py-3 text-[10px] tracking-[0.2em] uppercase hover:bg-[#d4af37] hover:text-black transition-all">
+                Registrarse
+            </button>
+        </form>
+        <p class="text-gray-500 text-[10px] mt-6 text-center uppercase tracking-widest">
+            ¿Ya tienes cuenta? <a href="{% url 'login' %}" class="text-[#d4af37]">Ingresa aquí</a>
+        </p>
+    </div>
+</body>
+</html>
